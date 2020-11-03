@@ -49,12 +49,17 @@ The final step is to add the missing security features on top of the new client 
 
 The following table lists the administrative functionality exposed by the current, ZK-based `admin.Client` along with notes on whether kafka-go exposes the associated broker APIs.
 
-| Admin function  | Supported in kafka-go?  |  Notes |
+| Admin function  | Supported? |  Notes |
 |---|---|---|
-| `GetBrokers`  | P  | Supports fetching basic metadata, but need to get configs too  |
-|  `GetTopics` | P  | Supports fetching basic metadata, but need to get configs too  |
-| `UpdateTopicConfig`  | N  | Can use the new, broker `IncrementalAlterConfigs` API |
-| `UpdateBrokerConfig` | N | Can use the new, broker `IncrementalAlterConfigs` API |
-| `AssignPartitions` |  |
-| `AddPartitions` | |
-| `RunLeaderElection` | |
+| `GetBrokers`  | partial  | Supports fetching basic metadata, but need to get configs too (via `DescribeConfigs`) |
+|  `GetTopics` | partial  | Supports fetching basic metadata, but need to get configs too (via `DescribeConfigs`)  |
+| `UpdateTopicConfig`  | no  | Can use the new `IncrementalAlterConfigs` API |
+| `UpdateBrokerConfig` | no | Can use the new `IncrementalAlterConfigs` API |
+| `AssignPartitions` | no | Can use `AlterPartitionReassignments` API (?) |
+| `AddPartitions` | no | Can use `CreatePartitions` API |
+| `RunLeaderElection` | no | Can use `ElectLeaders` API |
+
+Some notes:
+
+- Not including the admin functionality that already goes through broker APIs, e.g. `CreateTopic`
+- Not including locking and some other, non-core functionality that can probably be omitted in v1
