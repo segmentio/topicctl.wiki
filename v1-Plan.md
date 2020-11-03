@@ -59,7 +59,8 @@ The following table lists the administrative functionality exposed by the curren
 | `AddPartitions` | no | Can use `CreatePartitions` API |
 | `RunLeaderElection` | no | Can use `ElectLeaders` API |
 
-Some notes:
+Note that this does not include:
 
-- Not including the admin functionality that already goes through broker APIs, e.g. `CreateTopic`
-- Not including locking and some other, non-core functionality that can probably be omitted in v1
+- Admin functionality that already goes through broker APIs, e.g. `CreateTopic`
+- Locking and some other, non-core functionality that can probably be omitted in v1
+- Extra methods to be added for ACLs, quotas, and other new functionality
