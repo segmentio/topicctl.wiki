@@ -51,6 +51,10 @@ The following table lists the administrative functionality exposed by the curren
 
 | Admin function  | Supported in kafka-go?  |  Notes |
 |---|---|---|
-|   | Y  |   |
-|   |   |   |
-|   |   |   |
+| `GetBrokers`  | P  | Supports fetching basic metadata, but need to get configs too  |
+|  `GetTopics` | P  | Supports fetching basic metadata, but need to get configs too  |
+| `UpdateTopicConfig`  | N  | Can use the new, broker `IncrementalAlterConfigs` API |
+| `UpdateBrokerConfig` | N | Can use the new, broker `IncrementalAlterConfigs` API |
+| `AssignPartitions` |  |
+| `AddPartitions` | |
+| `RunLeaderElection` | |
