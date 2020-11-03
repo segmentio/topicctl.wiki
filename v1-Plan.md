@@ -22,7 +22,7 @@ We should continue to support the old, ZK-based access to keep the tool compatib
 
 ### Support TLS
 
-We need to support TLS (referred to as "SSL" in some Kafka documentation) on `topicctl` connections to brokers. Currently, we only support unencrypted communication, which isn't great from a security standpoint and prevents adoption by some users.
+We need to support TLS (referred to by the older term "SSL" in some Kafka documentation) on `topicctl` connections to brokers. Currently, we only support unencrypted communication, which isn't great from a security standpoint and prevents adoption by some users.
 
 ### Support ACLs
 
