@@ -6,12 +6,46 @@ The purpose of this document is to describe these missing features and a plan fo
 
 ## Missing Features
 
-### Remove ZK Dependency
+### Remove ZK Requirement
 
-Currently, `topicctl` depends on ZooKeeper for almost all "administrative" functionality, i.e. any task that's not directly related to fetching messages. This includes getting information about brokers and topics, updating partition assignments, and running leader elections.
+Currently, `topicctl` depends on ZooKeeper (ZK) for almost all administrative functionality, i.e. any task that's not directly related to fetching messages. This includes getting information about brokers and topics, updating partition assignments, and running leader elections.
+
+This works, but has a few downsides:
+
+1. ZK will be removed from Kafka in a future version; see [KIP-500](https://cwiki.apache.org/confluence/display/KAFKA/KIP-500%3A+Replace+ZooKeeper+with+a+Self-Managed+Metadata+Quorum) for details.
+2. Some commercial Kafka offerings such as [Confluent Cloud](https://www.confluent.io/confluent-cloud/) don't expose ZK to users at all
+3. Implementing fine-grained access control for ZK is a pain; it's much easier from a security standpoint to just block most access to it
+
+The highest priority for v1 is removing this dependency and support doing all `topicctl` administrative actions through broker APIs for newer cluster versions.
+
+We should continue to support the old, ZK-based access to keep the tool compatible with older cluster versions. However, newer features like ACLs might only be implemented in the ZK-free client.
 
 ### Support TLS
 
+We need to support TLS (referred to as "SSL" in some Kafka documentation) on `topicctl` connections to brokers. Currently, we only support unencrypted communication, which isn't great from a security standpoint and prevents adoption by some users.
+
+### Support ACLs
+
+Kafka exposes a [fairly rich API](https://docs.confluent.io/current/kafka/authorization.html) for configuring who can do what in the cluster. It would be nice if `topicctl` supported configuring these authorization rules in the existing YAML configs or perhaps in a separate set of configs (design TBD). 
+
+## Rough Plan
+
+#### Step 1: Update kafka-go to support missing APIs
+
+We currently use [kafka-go](https://github.com/segmentio/kafka-go) for all broker communication. While this supports some administrative actions (e.g., listing info about topics), there are a number of Kafka APIs that are missing. As a prerequisite for replacing ZK, we need to expand kafka-go to support these missing APIs. 
+
+See the section below for more details.
+
+#### Step 2: Create alternative admin client implementation
+
+Once kafka-go supports all of the APIs we'll need, we can create an alternative implementation of [`admin.Client`](https://github.com/segmentio/topicctl/blob/master/pkg/admin/client.go#L43) that doesn't depend on ZK. We can use a go interface for this client (currently it's just a `struct`) and allow users to switch between the implementations via upstream configuration.
+
+#### Step 3: Add TLS, ACLs and other missing features
+
+The final step is to add the missing security features on top of the new client implementation. kafka-go already supports TLS, so this part shouldn't be too hard. Supporting ACLs should also be straightforward provided that the underlying APIs have already been added into kafka-go.
 
 
-### Support ACLs and Users
+## Details: kafka-go APIs
+
+
+
