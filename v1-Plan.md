@@ -47,5 +47,10 @@ The final step is to add the missing security features on top of the new client 
 
 ## Details: kafka-go APIs
 
+The following table lists the administrative functionality exposed by the current, ZK-based `admin.Client` along with notes on whether kafka-go exposes the associated broker APIs.
 
-
+| Admin function  | Supported in kafka-go?  |  Notes |
+|---|---|---|
+|   | Y  |   |
+|   |   |   |
+|   |   |   |
