@@ -65,7 +65,7 @@ Note that this does not include:
 - Locking and some other, non-core functionality that can probably be omitted in v1
 - Extra methods to be added for ACLs, quotas, and other new functionality
 
-## Current Status (Updated Nov 20, 2020)
+## Current Status (Updated Nov 25, 2020)
 All changes are in the [v1 branch](https://github.com/segmentio/topicctl/pull/32). The latter currently includes an alternative, broker-based admin client which seems to work, but requires a bit more testing. TLS and SASL authentication are also implemented.
 
 We have not yet started on the ACL-related features.
