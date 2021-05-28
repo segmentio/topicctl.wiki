@@ -4,6 +4,8 @@ The reception to `topicctl` has been very positive so far, but we've gotten feed
 
 The purpose of this document is to describe these missing features and a plan for addressing them. Once these are implemented, we can graduate `topicctl` from its current, v0 status to a more widely adoptable v1!
 
+*Note:* See the [v1 branch](https://github.com/segmentio/topicctl/pull/32) for our latest progress.
+
 ## Missing Features
 
 ### Remove ZK Requirement
